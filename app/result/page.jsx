@@ -1,4 +1,4 @@
-import { fetchRepositories } from "../../lib/github";
+import { fetchRepositoriesServer as fetchRepositories } from "../../lib/githubServer";
 import RepoDashboard from "../components/RepoDashboard";
 import Link from 'next/link';
 
