@@ -1,8 +1,7 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { fetchRepositoryTreeServer } from '../../../../lib/githubServer';
-import cache from '../../../../lib/cache';
 
-export async function GET(request) {
+export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const owner = searchParams.get('owner');
   const repo = searchParams.get('repo');
@@ -15,7 +14,7 @@ export async function GET(request) {
   try {
     const data = await fetchRepositoryTreeServer(owner, repo, branch);
     return NextResponse.json(data);
-  } catch (error) {
+  } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

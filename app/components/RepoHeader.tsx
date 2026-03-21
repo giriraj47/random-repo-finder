@@ -1,10 +1,16 @@
 import React from 'react';
 import { Star, GitFork, ExternalLink, RefreshCw } from 'lucide-react';
+import { GitHubRepository } from '../../types/github';
+
+interface RepoHeaderProps {
+  repo: GitHubRepository;
+  isLoading: boolean;
+}
 
 /**
  * Header component for the repository dashboard
  */
-const RepoHeader = ({ repo, isLoading }) => {
+const RepoHeader: React.FC<RepoHeaderProps> = ({ repo, isLoading }) => {
   if (!repo) return null;
 
   return (

@@ -1,10 +1,22 @@
 import React from 'react';
 import { ChevronRight, ChevronDown, File, Folder, Loader2 } from 'lucide-react';
+import { GitHubTreeItem } from '../../types/github';
+
+interface TreeItemProps {
+  item: GitHubTreeItem;
+  depth?: number;
+  expandedDirs: Set<string>;
+  loadingDirs: Set<string>;
+  activeFile: string | null;
+  onFileClick: (path: string) => void;
+  onFolderToggle: (path: string) => void;
+  treeData: GitHubTreeItem[];
+}
 
 /**
  * Individual item renderer for the file tree
  */
-const TreeItem = ({ 
+const TreeItem: React.FC<TreeItemProps> = ({ 
   item, 
   depth = 0, 
   expandedDirs, 
@@ -15,7 +27,7 @@ const TreeItem = ({
   treeData 
 }) => {
   const isExpanded = expandedDirs.has(item.path);
-  const isFile = item.type === 'file';
+  const isFile = item.type === 'file' || item.type === 'blob';
   const isLoading = loadingDirs.has(item.path);
   
   const pathParts = item.path.split('/');
@@ -38,7 +50,7 @@ const TreeItem = ({
         })
         .sort((a, b) => {
           if (a.type === b.type) return a.name.localeCompare(b.name);
-          return a.type === 'dir' ? -1 : 1;
+          return (a.type === 'dir' || a.type === 'tree') ? -1 : 1;
         })
     : [];
 

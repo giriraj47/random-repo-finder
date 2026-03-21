@@ -1,11 +1,13 @@
+import { GitHubRepository } from '../types/github';
+
 /**
  * Detects programming language from file extension for syntax highlighting
  */
-export const getFileLanguage = (path) => {
+export const getFileLanguage = (path: string | undefined | null): string => {
   if (!path) return 'text';
-  const extension = path.split('.').pop().toLowerCase();
+  const extension = path.split('.').pop()?.toLowerCase();
   
-  const languageMap = {
+  const languageMap: Record<string, string> = {
     'js': 'javascript',
     'jsx': 'javascript',
     'ts': 'typescript',
@@ -30,13 +32,13 @@ export const getFileLanguage = (path) => {
     'xml': 'xml'
   };
 
-  return languageMap[extension] || 'text';
+  return (extension && languageMap[extension]) || 'text';
 };
 
 /**
  * Decodes Base64 content from GitHub, supporting UTF-8 characters
  */
-export const decodeBase64 = (content) => {
+export const decodeBase64 = (content: string | undefined | null): string => {
   if (!content) return '';
   try {
     return decodeURIComponent(
@@ -54,8 +56,8 @@ export const decodeBase64 = (content) => {
 /**
  * Transforms relative assets/links in README to absolute GitHub URLs
  */
-export const transformAssetUri = (uri, repo) => {
-  if (!repo || !uri) return uri;
+export const transformAssetUri = (uri: string | undefined | null, repo: GitHubRepository | undefined | null): string => {
+  if (!repo || !uri) return uri || '';
   
   // Skip if it's already an absolute URL, anchor, or data URI
   if (

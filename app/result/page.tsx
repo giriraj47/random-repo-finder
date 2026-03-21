@@ -5,11 +5,19 @@ import Link from 'next/link';
 // Server-side caching: Revalidate this page every hour (3600 seconds)
 export const revalidate = 3600;
 
-export default async function ResultPage({ searchParams }) {
+interface ResultPageProps {
+  searchParams: Promise<{
+    language?: string;
+    q?: string;
+  }>;
+}
+
+export default async function ResultPage({ searchParams }: ResultPageProps) {
   const params = await searchParams;
   const language = params?.language || "javascript";
+  const searchTerm = params?.q || "";
 
-  const initialRepos = await fetchRepositories(language, 1, 30);
+  const initialRepos = await fetchRepositories(language, 1, 30, searchTerm);
   const initialIndex = initialRepos && initialRepos.length > 0 
     ? Math.floor(Math.random() * initialRepos.length) 
     : 0;
@@ -22,6 +30,7 @@ export default async function ResultPage({ searchParams }) {
             initialRepos={initialRepos} 
             initialIndex={initialIndex}
             language={language}
+            searchTerm={searchTerm}
           />
         ) : (
           <div className="bg-white p-12 rounded-xl shadow-xl border border-neutral-200 text-center w-full">

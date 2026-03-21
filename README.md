@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# RepoCurator
 
-## Getting Started
+**The editorial discovery experience for modern developers.**
 
-First, run the development server:
+RepoCurator is a premium web application designed to help developers discover inspiring open-source projects. It moves beyond simple lists, offering a curated, serendipitous exploration experience with deep-dive technical insights.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Language-Based Discovery**: Browse repositories by technology stack.
+- **Deep Code Exploration**: Integrated file tree and syntax-highlighted code viewer.
+- **Smart Caching**: High-performance data fetching with TanStack Query and custom in-memory caching.
+- **Premium UI/UX**: Modern, responsive design with smooth animations and a focus on readability.
+- **Surprise Me**: Random repository selection for serendipitous discovery.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠 Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/) (Full Type Safety)
+- **State Management**: [TanStack Query v5](https://tanstack.com/query/latest)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **API**: [GitHub REST API](https://docs.github.com/en/rest) (via Octokit)
 
-## Learn More
+## 🧪 Quality Assurance
 
-To learn more about Next.js, take a look at the following resources:
+RepoCurator is built with a focus on reliability and maintainability:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Unit Testing**: [Vitest](https://vitest.dev/) for utility functions and core logic.
+- **E2E Testing**: [Playwright](https://playwright.dev/) for critical user flows (Search -> Explore -> Navigate).
+- **Type Safety**: 100% TypeScript coverage with strict mode enabled.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## Deploy on Vercel
+### Prerequisites
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Node.js 18+
+- GitHub Personal Access Token (for higher rate limits)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/random-github-repo.git
+   cd random-github-repo
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+   Create a `.env.local` file:
+   ```env
+   GITHUB_TOKEN=your_github_token_here
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+### Running Tests
+
+- **Unit Tests**: `npm run test`
+- **E2E Tests**: `npm run test:e2e`
+
+---
+
+Built with ❤️ for the open-source community.

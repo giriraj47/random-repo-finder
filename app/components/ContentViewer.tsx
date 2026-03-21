@@ -6,11 +6,22 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { File, X, RefreshCw, Loader2 } from 'lucide-react';
 import { getFileLanguage, transformAssetUri } from '../../utils/githubUtils';
+import { GitHubRepository } from '../../types/github';
+
+interface ContentViewerProps {
+  repo: GitHubRepository;
+  activeFile: string | null;
+  fileContent: string | null;
+  readmeContent: string | null;
+  isLoading: boolean;
+  isFileLoading: boolean;
+  onCloseFile: () => void;
+}
 
 /**
  * Main content display component for README or File contents
  */
-const ContentViewer = ({ 
+const ContentViewer: React.FC<ContentViewerProps> = ({ 
   repo, 
   activeFile, 
   fileContent, 
@@ -57,7 +68,7 @@ const ContentViewer = ({
             ) : (
               <SyntaxHighlighter
                 language={language}
-                style={vscDarkPlus}
+                style={vscDarkPlus as any}
                 customStyle={{
                   margin: 0,
                   padding: '1rem',

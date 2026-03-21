@@ -2,10 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
 
+interface RepoNavigationProps {
+  onNextClick: () => void;
+  isFetching: boolean;
+  language: string;
+}
+
 /**
  * Navigation buttons for cycling repositories and changing filters
  */
-const RepoNavigation = ({ onNextClick, isFetching, language }) => {
+const RepoNavigation: React.FC<RepoNavigationProps> = ({ onNextClick, isFetching, language }) => {
   return (
     <div className="flex items-center justify-center gap-4 pt-2 shrink-0">
       <button 

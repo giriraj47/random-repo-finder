@@ -1,11 +1,22 @@
 import React, { useMemo } from 'react';
 import { Folder, RefreshCw } from 'lucide-react';
 import TreeItem from './TreeItem';
+import { GitHubTreeItem } from '../../types/github';
+
+interface FileTreeProps {
+  treeData: GitHubTreeItem[];
+  expandedDirs: Set<string>;
+  loadingDirs: Set<string>;
+  activeFile: string | null;
+  onFileClick: (path: string) => void;
+  onFolderToggle: (path: string) => void;
+  isLoading: boolean;
+}
 
 /**
  * File tree container component
  */
-const FileTree = ({ 
+const FileTree: React.FC<FileTreeProps> = ({ 
   treeData, 
   expandedDirs, 
   loadingDirs, 
@@ -20,7 +31,7 @@ const FileTree = ({
       .filter(item => !item.path.includes('/'))
       .sort((a, b) => {
         if (a.type === b.type) return a.name.localeCompare(b.name);
-        return a.type === 'dir' ? -1 : 1;
+        return (a.type === 'dir' || a.type === 'tree') ? -1 : 1;
       });
   }, [treeData]);
 
