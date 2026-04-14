@@ -1,70 +1,88 @@
 # RepoCurator
 
-**The editorial discovery experience for modern developers.**
+RepoCurator is a Next.js application for discovering, exploring, and saving open-source GitHub repositories by language and keyword.
 
-RepoCurator is a premium web application designed to help developers discover inspiring open-source projects. It moves beyond simple lists, offering a curated, serendipitous exploration experience with deep-dive technical insights.
+## What It Does
+- Search repositories by programming language and optional keyword.
+- Explore repository details with a file tree and syntax-highlighted file viewer.
+- Read repository README content directly in-app.
+- Save favorite repositories locally for quick revisit.
+- Discover more projects via random "Next Repo" navigation.
 
-## ✨ Key Features
+## Tech Stack
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS 4
+- TanStack Query v5
+- GitHub REST API via Octokit
+- Vitest + Testing Library
+- Playwright
 
-- **Language-Based Discovery**: Browse repositories by technology stack.
-- **Deep Code Exploration**: Integrated file tree and syntax-highlighted code viewer.
-- **Smart Caching**: High-performance data fetching with TanStack Query and custom in-memory caching.
-- **Premium UI/UX**: Modern, responsive design with smooth animations and a focus on readability.
-- **Surprise Me**: Random repository selection for serendipitous discovery.
+## Architecture Overview
+- `app/`: App Router pages, API routes, and UI components.
+- `lib/githubServer.ts`: Server-side GitHub data access.
+- `lib/cache.ts`: In-memory TTL cache shared on server runtime.
+- `hooks/useGithubQueries.ts`: React Query hooks for client fetching/caching.
+- `types/github.ts`: GitHub API type contracts.
+- `utils/githubUtils.ts`: Utility helpers (base64 decode, asset URL transform, language detection).
 
-## 🛠 Tech Stack
+## Caching Strategy
+This project uses layered caching to improve responsiveness and reduce GitHub API calls:
 
-- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/) (Full Type Safety)
-- **State Management**: [TanStack Query v5](https://tanstack.com/query/latest)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **API**: [GitHub REST API](https://docs.github.com/en/rest) (via Octokit)
+1. Server in-memory cache (`lib/cache.ts`)
+- Generic key/value cache with 1-hour TTL.
+- Applied to repository search, tree, file content, and README API responses.
+- Uses `globalThis.apiCache` to persist cache across hot reloads in development.
 
-## 🧪 Quality Assurance
+2. Next.js route-level revalidation
+- `app/result/page.tsx` uses `export const revalidate = 3600` to revalidate server-rendered data hourly.
 
-RepoCurator is built with a focus on reliability and maintainability:
+3. Client cache with TanStack Query
+- Repository list query: `staleTime = 5 minutes`.
+- Repo tree + README: `staleTime = 1 hour`.
+- File content + expanded directories: `staleTime = Infinity` for session-stable content.
+- Infinite pagination is seeded with SSR data to avoid immediate page-1 refetch.
 
-- **Unit Testing**: [Vitest](https://vitest.dev/) for utility functions and core logic.
-- **E2E Testing**: [Playwright](https://playwright.dev/) for critical user flows (Search -> Explore -> Navigate).
-- **Type Safety**: 100% TypeScript coverage with strict mode enabled.
+## API Endpoints
+- `GET /api/github/search?language=&page=&q=`
+- `GET /api/github/repoTree?owner=&repo=&branch=`
+- `GET /api/github/file?owner=&repo=&path=&branch=`
+- `GET /api/github/readme?owner=&repo=`
 
-## 🚀 Getting Started
-
+## Local Setup
 ### Prerequisites
-
 - Node.js 18+
-- GitHub Personal Access Token (for higher rate limits)
+- GitHub token (recommended for higher rate limits)
 
 ### Installation
+```bash
+npm install
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/random-github-repo.git
-   cd random-github-repo
-   ```
+Create `.env.local`:
+```env
+GITHUB_TOKEN=your_github_personal_access_token
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Run development server:
+```bash
+npm run dev
+```
 
-3. Set up environment variables:
-   Create a `.env.local` file:
-   ```env
-   GITHUB_TOKEN=your_github_token_here
-   ```
+## Scripts
+- `npm run dev` - start local development server
+- `npm run build` - production build
+- `npm run start` - run production server
+- `npm run lint` - run ESLint
+- `npm run test` - run unit tests (Vitest)
+- `npm run test:ui` - run Vitest UI
+- `npm run test:e2e` - run Playwright end-to-end tests
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+## Testing
+- Unit tests validate utility behavior (`utils/githubUtils.test.ts`).
+- E2E tests cover key flow: search -> result page -> repository navigation (`tests/search-flow.spec.ts`).
 
-### Running Tests
-
-- **Unit Tests**: `npm run test`
-- **E2E Tests**: `npm run test:e2e`
-
----
-
-Built with ❤️ for the open-source community.
+## Future Improvements
+- Add cache invalidation controls and hit/miss metrics.
+- Add retry + backoff handling for GitHub API rate limits.
+- Persist saved repositories to backend storage for cross-device sync.

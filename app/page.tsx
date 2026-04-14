@@ -1,5 +1,6 @@
 import LanguageSelector from './components/LanguageSelector';
-import { Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Bookmark } from 'lucide-react';
 
 export default async function Home() {
   const res = await fetch('https://raw.githubusercontent.com/kamranahmedse/githunt/master/src/components/filters/language-filter/languages.json');
@@ -8,8 +9,15 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-white flex flex-col items-center">
       {/* Top Navigation */}
-      <header className="w-full py-10 flex justify-center">
-        <div className="text-[#4f46e5] font-bold text-2xl tracking-tight">RepoCurator</div>
+      <header className="w-full py-10 px-10 flex justify-between items-center max-w-7xl mx-auto relative z-50">
+        <Link href="/" className="text-[#4f46e5] font-bold text-2xl tracking-tight">RepoCurator</Link>
+        <Link 
+          href="/saved-repos" 
+          className="flex items-center space-x-2 text-[#64748b] hover:text-[#4f46e5] font-semibold text-sm transition-colors border border-transparent hover:border-[#e0e4ff] hover:bg-[#f0f2ff]/50 px-4 py-2 rounded-lg"
+        >
+          <Bookmark className="w-4 h-4" />
+          <span>Saved Repos</span>
+        </Link>
       </header>
 
       <main className="flex-grow w-full flex flex-col items-center justify-center -mt-24 lg:-mt-32">

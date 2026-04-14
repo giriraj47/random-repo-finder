@@ -1,5 +1,8 @@
-import React from 'react';
-import { Star, GitFork, ExternalLink, RefreshCw } from 'lucide-react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Star, GitFork, ExternalLink, RefreshCw, Bookmark, Check } from 'lucide-react';
 import { GitHubRepository } from '../../types/github';
 
 interface RepoHeaderProps {
@@ -11,6 +14,37 @@ interface RepoHeaderProps {
  * Header component for the repository dashboard
  */
 const RepoHeader: React.FC<RepoHeaderProps> = ({ repo, isLoading }) => {
+  const [isSaved, setIsSaved] = useState(false);
+
+  useEffect(() => {
+    // Check if repo is already saved
+    const saved = localStorage.getItem('saved-repos');
+    if (saved) {
+      const repos = JSON.parse(saved) as GitHubRepository[];
+      setIsSaved(repos.some(r => r.id === repo.id));
+    } else {
+      setIsSaved(false);
+    }
+  }, [repo]);
+
+  const handleSave = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const saved = localStorage.getItem('saved-repos');
+    let repos: GitHubRepository[] = saved ? JSON.parse(saved) : [];
+    
+    if (isSaved) {
+      // Remove from saved
+      repos = repos.filter(r => r.id !== repo.id);
+      setIsSaved(false);
+    } else {
+      // Add to saved
+      repos.push(repo);
+      setIsSaved(true);
+    }
+    
+    localStorage.setItem('saved-repos', JSON.stringify(repos));
+  };
+
   if (!repo) return null;
 
   return (
@@ -53,15 +87,28 @@ const RepoHeader: React.FC<RepoHeaderProps> = ({ repo, isLoading }) => {
             <span className="text-lg font-extrabold text-neutral-900">{repo.forks_count.toLocaleString()}</span>
             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 ml-2">Forks</span>
           </div>
-          <a 
-            href={repo.html_url} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="ml-auto bg-neutral-900 hover:bg-neutral-800 text-white font-bold uppercase tracking-wider text-[10px] px-5 py-2.5 rounded shadow-md transition-all flex items-center gap-2"
-          >
-            <span>Open Github</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <div className="ml-auto flex flex-col gap-2">
+            <button 
+              onClick={handleSave}
+              className={`${
+                isSaved 
+                  ? 'bg-[#4f46e5] text-white border-[#4f46e5]' 
+                  : 'bg-white text-neutral-900 border-neutral-200 hover:bg-neutral-50'
+              } border font-bold uppercase tracking-wider text-[10px] px-5 py-2.5 rounded shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer`}
+            >
+              <span>{isSaved ? 'Saved' : 'Save Repo'}</span>
+              {isSaved ? <Check className="w-3 h-3" /> : <Bookmark className="w-3 h-3" />}
+            </button>
+            <a 
+              href={repo.html_url} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="bg-neutral-900 hover:bg-neutral-800 text-white font-bold uppercase tracking-wider text-[10px] px-5 py-2.5 rounded shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <span>Open Github</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

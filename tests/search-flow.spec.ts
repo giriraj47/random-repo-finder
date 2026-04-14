@@ -19,7 +19,7 @@ test.describe('RepoCurator Search and Explore Flow', () => {
 
     // 4. Check if RepoDashboard is rendered
     // It should have a RepoHeader with a name. We wait longer for the GitHub API.
-    const repoHeader = page.locator('h2');
+    const repoHeader = page.locator('h2').first();
     await expect(repoHeader).toBeVisible({ timeout: 15000 });
 
     // 5. Interact with the File Tree
